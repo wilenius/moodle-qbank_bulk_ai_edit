@@ -4,3 +4,167 @@
 !_TAG_PROGRAM_NAME	Exuberant Ctags	//
 !_TAG_PROGRAM_URL	http://ctags.sourceforge.net	/official site/
 !_TAG_PROGRAM_VERSION	5.9~svn20110310	//
+adhoctask	bulk_edit.php	/^                $adhoctask = $candidatetask;$/;"	v
+adhoctask	bulk_edit.php	/^        $adhoctask = null;$/;"	v
+adhoctask	process_bulk_edit.php	/^            $adhoctask = $candidatetask;$/;"	v
+adhoctask	process_bulk_edit.php	/^    $adhoctask = null;$/;"	v
+aiconfig	classes/plugin_feature.php	/^            $aiconfig = \\local_ai_manager\\ai_manager_utils::get_ai_config($USER, $PAGE->context->id, null, ['questiongeneration']);$/;"	v
+aiprompt	classes/local/bulk_edit_manager.php	/^            $aiprompt = self::create_ai_prompt($job->prompt, $giftformat, $question);$/;"	v
+answer	classes/local/question_importer.php	/^                $answer = new \\stdClass();$/;"	v
+answers	classes/local/question_manager.php	/^        $answers = $DB->get_records('question_answers', ['question' => $question->id], 'id');$/;"	v
+backurl	bulk_edit.php	/^            $backurl = new \\moodle_url('\/question\/bank\/bulk_ai_edit\/bulk_edit.php', ['cmid' => $cmid]);$/;"	v
+bulk_ai_edit	bulk_edit.php	/^$bulk_ai_edit = optional_param('bulk_ai_edit', false, PARAM_BOOL);$/;"	v
+bulk_ai_edit_action	classes/bulk_ai_edit_action.php	/^class bulk_ai_edit_action extends bulk_action_base {$/;"	c
+bulk_edit_manager	classes/local/bulk_edit_manager.php	/^class bulk_edit_manager {$/;"	c
+capabilities	db/access.php	/^$capabilities = [$/;"	v
+category	classes/local/question_importer.php	/^        $category = self::get_or_create_import_category($originalquestion->categoryid);$/;"	v
+cmid	bulk_edit.php	/^$cmid = required_param('cmid', PARAM_INT);$/;"	v
+cmid	process_bulk_edit.php	/^$cmid = required_param('cmid', PARAM_INT);$/;"	v
+cmid	progress.php	/^$cmid = required_param('cmid', PARAM_INT);$/;"	v
+cmid	status.php	/^$cmid = required_param('cmid', PARAM_INT);$/;"	v
+context	bulk_edit.php	/^$context = context_module::instance($cmid);$/;"	v
+context	classes/local/question_importer.php	/^        $context = \\context::instance_by_id($category->contextid);$/;"	v
+context	process_bulk_edit.php	/^$context = context_module::instance($cmid);$/;"	v
+context	progress.php	/^$context = context_module::instance($cmid);$/;"	v
+context	status.php	/^$context = context_module::instance($cmid);$/;"	v
+correctfeedback	classes/local/question_importer.php	/^        $correctfeedback = $questiondata->correctfeedback ?? '';$/;"	v
+counter	classes/local/question_importer.php	/^            $counter = 1;$/;"	v
+create_ai_prompt	classes/local/bulk_edit_manager.php	/^    private static function create_ai_prompt(string $userprompt, string $giftformat, \\stdClass $question): string {$/;"	f
+create_job	classes/local/bulk_edit_manager.php	/^    public static function create_job(int $contextid, array $questions, string $prompt, string $prefix): \\stdClass {$/;"	f
+create_question	classes/local/question_importer.php	/^    private static function create_question(\\stdClass $questiondata, \\context $context): \\stdClass {$/;"	f
+currentadhoctasks	bulk_edit.php	/^        $currentadhoctasks = \\core\\task\\manager::get_adhoc_tasks(\\qbank_bulk_ai_edit\\task\\process_bulk_edit::class);$/;"	v
+currentadhoctasks	process_bulk_edit.php	/^    $currentadhoctasks = \\core\\task\\manager::get_adhoc_tasks(\\qbank_bulk_ai_edit\\task\\process_bulk_edit::class);$/;"	v
+customdata	bulk_edit.php	/^        $customdata = ['jobid' => $job->id, 'uniqadhoctaskid' => $uniqadhoctaskid];$/;"	v
+customdata	process_bulk_edit.php	/^    $customdata = ['jobid' => $job->id, 'uniqadhoctaskid' => $uniqadhoctaskid];$/;"	v
+data	classes/task/process_bulk_edit.php	/^        $data = $this->get_custom_data();$/;"	v
+execute	classes/task/process_bulk_edit.php	/^    public function execute() {$/;"	f
+feedbackdata	classes/local/question_importer.php	/^                $feedbackdata = $questiondata->feedback[$key] ?? '';$/;"	v
+format_question_text	classes/local/question_manager.php	/^    private static function format_question_text(string $questiontext, int $maxlength = 100): string {$/;"	f
+formquestions	bulk_edit.php	/^        $formquestions = optional_param_array('questions', [], PARAM_INT);$/;"	v
+formsubmitted	bulk_edit.php	/^$formsubmitted = !empty($prompt) && confirm_sesskey();$/;"	v
+fraction	classes/local/question_manager.php	/^                $fraction = $answer->fraction;$/;"	v
+get_bulk_action_capabilities	classes/bulk_ai_edit_action.php	/^    public function get_bulk_action_capabilities(): ?array {$/;"	f
+get_bulk_action_title	classes/bulk_ai_edit_action.php	/^    public function get_bulk_action_title(): string {$/;"	f
+get_bulk_action_url	classes/bulk_ai_edit_action.php	/^    public function get_bulk_action_url(): \\moodle_url {$/;"	f
+get_bulk_actions	classes/plugin_feature.php	/^    public function get_bulk_actions(view $qbank): array {$/;"	f
+get_job_status	classes/local/bulk_edit_manager.php	/^    public static function get_job_status(int $jobid): ?\\stdClass {$/;"	f
+get_key	classes/bulk_ai_edit_action.php	/^    public function get_key(): string {$/;"	f
+get_name	classes/task/process_bulk_edit.php	/^    public function get_name() {$/;"	f
+get_or_create_import_category	classes/local/question_importer.php	/^    public static function get_or_create_import_category(int $originalcategoryid): \\stdClass {$/;"	f
+get_question_for_ai_processing	classes/local/question_manager.php	/^    public static function get_question_for_ai_processing(int $questionid): ?\\stdClass {$/;"	f
+get_questions_by_ids	classes/local/question_manager.php	/^    public static function get_questions_by_ids(array $questionids): array {$/;"	f
+get_questions_for_context	classes/local/question_manager.php	/^    public static function get_questions_for_context(\\context $context, int $categoryid = 0): array {$/;"	f
+gift	classes/local/question_manager.php	/^        $gift = "\/\/ Question: {$question->name}\\n";$/;"	v
+giftformat	classes/local/bulk_edit_manager.php	/^            $giftformat = question_manager::question_to_gift($question);$/;"	v
+idnumber	classes/local/question_importer.php	/^                $idnumber = $originalidnumber . '_' . $counter;$/;"	v
+idnumber	classes/local/question_importer.php	/^                $idnumber = 'ai_bulk_edit_' . $question->id . '_' . time(); \/\/ Fallback to generated$/;"	v
+idnumber	classes/local/question_importer.php	/^            $idnumber = 'ai_bulk_edit_' . $question->id . '_' . time();$/;"	v
+idnumber	classes/local/question_importer.php	/^            $idnumber = null; \/\/ Convert empty string to null$/;"	v
+idnumber	classes/local/question_importer.php	/^        $idnumber = $questiondata->idnumber ?? null;$/;"	v
+import_question_from_gift	classes/local/question_importer.php	/^    public static function import_question_from_gift(string $giftcontent, \\stdClass $originalquestion, string $prefix): \\stdClass {$/;"	f
+importer	classes/local/question_importer.php	/^        $importer = new \\qformat_gift();$/;"	v
+incorrectfeedback	classes/local/question_importer.php	/^        $incorrectfeedback = $questiondata->incorrectfeedback ?? '';$/;"	v
+initialise_javascript	classes/bulk_ai_edit_action.php	/^    public function initialise_javascript(): void {$/;"	f
+is_ai_manager_available	classes/plugin_feature.php	/^    private function is_ai_manager_available(): bool {$/;"	f
+is_question_type_supported	classes/local/question_manager.php	/^    public static function is_question_type_supported(string $qtype): bool {$/;"	f
+job	bulk_edit.php	/^        $job = \\qbank_bulk_ai_edit\\local\\bulk_edit_manager::create_job($/;"	v
+job	classes/local/bulk_edit_manager.php	/^            $job = $DB->get_record('qbank_bulk_ai_edit_jobs', ['id' => $jobid], '*', MUST_EXIST);$/;"	v
+job	classes/local/bulk_edit_manager.php	/^        $job = $DB->get_record('qbank_bulk_ai_edit_jobs', ['id' => $jobid]);$/;"	v
+job	classes/local/bulk_edit_manager.php	/^        $job = new \\stdClass();$/;"	v
+job	classes/task/process_bulk_edit.php	/^        $job = $DB->get_record('qbank_bulk_ai_edit_jobs', ['id' => $jobid]);$/;"	v
+job	process_bulk_edit.php	/^    $job = \\qbank_bulk_ai_edit\\local\\bulk_edit_manager::create_job($/;"	v
+job	status.php	/^$job = \\qbank_bulk_ai_edit\\local\\bulk_edit_manager::get_job_status($jobid);$/;"	v
+jobid	classes/task/process_bulk_edit.php	/^        $jobid = $data->jobid ?? null;$/;"	v
+jobid	status.php	/^$jobid = required_param('jobid', PARAM_INT);$/;"	v
+lines	classes/local/question_importer.php	/^        $lines = preg_split('\/[\\n\\r]\/', $giftcontent);$/;"	v
+load_multichoice_question	classes/local/question_manager.php	/^    private static function load_multichoice_question(\\stdClass $question): \\stdClass {$/;"	f
+manager	classes/local/bulk_edit_manager.php	/^            $manager = new \\local_ai_manager\\manager('questiongeneration');$/;"	v
+multichoice_to_gift	classes/local/question_manager.php	/^    private static function multichoice_to_gift(\\stdClass $question): string {$/;"	f
+newquestion	classes/local/bulk_edit_manager.php	/^            $newquestion = question_importer::import_question_from_gift($response->get_content(), $question, $job->prefix);$/;"	v
+options	classes/local/question_importer.php	/^        $options = new \\stdClass();$/;"	v
+options	classes/local/question_manager.php	/^        $options = $DB->get_record('qtype_multichoice_options', ['questionid' => $question->id]);$/;"	v
+originalcategory	classes/local/question_importer.php	/^        $originalcategory = $DB->get_record('question_categories', ['id' => $originalcategoryid], '*', MUST_EXIST);$/;"	v
+originalidnumber	classes/local/question_importer.php	/^            $originalidnumber = $idnumber;$/;"	v
+paramname	classes/local/question_manager.php	/^            $paramname = 'qtype' . $index;$/;"	v
+params	classes/local/question_manager.php	/^        $params = ['contextid' => $context->id];$/;"	v
+params	classes/local/question_manager.php	/^        $params = array_merge($params, $qtypeparams);$/;"	v
+partiallycorrectfeedback	classes/local/question_importer.php	/^        $partiallycorrectfeedback = $questiondata->partiallycorrectfeedback ?? '';$/;"	v
+plugin_feature	classes/plugin_feature.php	/^class plugin_feature extends plugin_features_base {$/;"	c
+plugin_test	tests/plugin_test.php	/^final class plugin_test extends \\advanced_testcase {$/;"	c
+pluginfeature	tests/plugin_test.php	/^        $pluginfeature = new plugin_feature($questionbank);$/;"	v
+prefix	bulk_edit.php	/^$prefix = optional_param('prefix', get_string('question_prefix_default', 'qbank_bulk_ai_edit'), PARAM_TEXT);$/;"	v
+prefix	process_bulk_edit.php	/^$prefix = optional_param('prefix', get_string('question_prefix_default', 'qbank_bulk_ai_edit'), PARAM_TEXT);$/;"	v
+process_bulk_edit	classes/task/process_bulk_edit.php	/^class process_bulk_edit extends \\core\\task\\adhoc_task {$/;"	c
+process_question	classes/local/bulk_edit_manager.php	/^    public static function process_question(int $jobid, int $questionid): bool {$/;"	f
+processed	classes/local/bulk_edit_manager.php	/^        $processed = $DB->count_records_select('qbank_bulk_ai_edit_questions', $/;"	v
+processed	classes/task/process_bulk_edit.php	/^        $processed = 0;$/;"	v
+processedquestions	classes/local/question_manager.php	/^        $processedquestions = [];$/;"	v
+progress	status.php	/^$progress = $job->total_questions > 0 ? round(($job->processed_questions \/ $job->total_questions) * 100) : 0;$/;"	v
+progressbar	bulk_edit.php	/^            $progressbar = $storedprogressbar ? $storedprogressbar->get_content() : '';$/;"	v
+progressbar	progress.php	/^$progressbar = \\core\\output\\stored_progress_bar::get_by_idnumber($progressidnumber);$/;"	v
+progressidnumber	bulk_edit.php	/^            $progressidnumber = \\core\\output\\stored_progress_bar::convert_to_idnumber($/;"	v
+progressidnumber	progress.php	/^$progressidnumber = \\core\\output\\stored_progress_bar::convert_to_idnumber($/;"	v
+prompt	bulk_edit.php	/^$prompt = optional_param('prompt', '', PARAM_TEXT);$/;"	v
+prompt	classes/local/bulk_edit_manager.php	/^        $prompt = "You are a Moodle question editor. I will provide you with a question in GIFT format and instructions for modifying it.\\n\\n";$/;"	v
+prompt	process_bulk_edit.php	/^$prompt = required_param('prompt', PARAM_TEXT);$/;"	v
+qtypeparams	classes/local/question_manager.php	/^        $qtypeparams = [];$/;"	v
+qtypesql	classes/local/question_manager.php	/^        $qtypesql = [];$/;"	v
+question	bulk_edit.php	/^            $question = \\qbank_bulk_ai_edit\\local\\question_manager::get_question_for_ai_processing($questionid);$/;"	v
+question	classes/local/bulk_edit_manager.php	/^            $question = question_manager::get_question_for_ai_processing($questionid);$/;"	v
+question	classes/local/question_importer.php	/^        $question = new \\stdClass();$/;"	v
+question	classes/local/question_importer.php	/^        $question = self::create_question($questiondata, $context);$/;"	v
+question	classes/local/question_manager.php	/^        $question = $DB->get_record_sql($sql, ['questionid' => $questionid], IGNORE_MISSING);$/;"	v
+question	process_bulk_edit.php	/^        $question = \\qbank_bulk_ai_edit\\local\\question_manager::get_question_for_ai_processing($questionid);$/;"	v
+question_importer	classes/local/question_importer.php	/^class question_importer {$/;"	c
+question_manager	classes/local/question_manager.php	/^class question_manager {$/;"	c
+question_to_gift	classes/local/question_manager.php	/^    public static function question_to_gift(\\stdClass $question): string {$/;"	f
+questionbank	tests/plugin_test.php	/^        $questionbank = $this->createMock('\\core_question\\local\\bank\\question_bank_base');$/;"	v
+questionbankentry	classes/local/question_importer.php	/^        $questionbankentry = new \\stdClass();$/;"	v
+questionbankurl	bulk_edit.php	/^            $questionbankurl = new \\moodle_url('\/question\/edit.php', ['cmid' => $cmid]);$/;"	v
+questiondata	classes/local/question_importer.php	/^        $questiondata = $importer->readquestion($lines);$/;"	v
+questionid	bulk_edit.php	/^            $questionid = $matches[1];$/;"	v
+questionjob	classes/local/bulk_edit_manager.php	/^            $questionjob = new \\stdClass();$/;"	v
+questions	bulk_edit.php	/^$questions = \\qbank_bulk_ai_edit\\local\\question_manager::get_questions_by_ids($selectedquestions);$/;"	v
+questions	classes/local/question_manager.php	/^        $questions = $DB->get_records_sql($sql, $params);$/;"	v
+questions	classes/task/process_bulk_edit.php	/^        $questions = $DB->get_records('qbank_bulk_ai_edit_questions', $/;"	v
+questions	process_bulk_edit.php	/^$questions = optional_param_array('questions', [], PARAM_INT);$/;"	v
+questionversion	classes/local/question_importer.php	/^        $questionversion = new \\stdClass();$/;"	v
+rawquestions	bulk_edit.php	/^    $rawquestions = $_REQUEST; \/\/ This handles both POST and GET$/;"	v
+redirecturl	process_bulk_edit.php	/^        $redirecturl = new \\moodle_url('\/question\/bank\/bulk_ai_edit\/progress.php', [$/;"	v
+redirecturl	process_bulk_edit.php	/^        $redirecturl = new \\moodle_url('\/question\/bank\/bulk_ai_edit\/status.php', [$/;"	v
+response	classes/local/bulk_edit_manager.php	/^            $response = $manager->perform_request($/;"	v
+returnurl	bulk_edit.php	/^        $returnurl = new \\moodle_url('\/question\/edit.php', ['cmid' => $cmid]);$/;"	v
+returnurl	bulk_edit.php	/^    $returnurl = new \\moodle_url('\/question\/edit.php', ['cmid' => $cmid]);$/;"	v
+returnurl	bulk_edit.php	/^$returnurl = new \\moodle_url('\/question\/edit.php', ['cmid' => $cmid]);$/;"	v
+save_multichoice_options	classes/local/question_importer.php	/^    private static function save_multichoice_options(\\stdClass $question, \\stdClass $questiondata): void {$/;"	f
+selectedquestions	bulk_edit.php	/^$selectedquestions = [];$/;"	v
+set_initial_progress	classes/task/process_bulk_edit.php	/^    public function set_initial_progress(): void {$/;"	f
+sql	classes/local/question_manager.php	/^        $sql = "SELECT q.*, qc.id as categoryid, qc.contextid, qv.version$/;"	v
+sql	classes/local/question_manager.php	/^        $sql = "SELECT q.id, q.name, q.qtype, q.questiontext, qc.name as categoryname, qc.id as categoryid$/;"	v
+storedprogressbar	bulk_edit.php	/^            $storedprogressbar = \\core\\output\\stored_progress_bar::get_by_idnumber($progressidnumber);$/;"	v
+success	classes/task/process_bulk_edit.php	/^                $success = \\qbank_bulk_ai_edit\\local\\bulk_edit_manager::process_question($/;"	v
+successful	classes/local/bulk_edit_manager.php	/^        $successful = $DB->count_records('qbank_bulk_ai_edit_questions', $/;"	v
+successful	classes/task/process_bulk_edit.php	/^        $successful = 0;$/;"	v
+task	bulk_edit.php	/^        $task = new \\qbank_bulk_ai_edit\\task\\process_bulk_edit();$/;"	v
+task	process_bulk_edit.php	/^    $task = new \\qbank_bulk_ai_edit\\task\\process_bulk_edit();$/;"	v
+taskdata	bulk_edit.php	/^            $taskdata = $candidatetask->get_custom_data();$/;"	v
+taskdata	process_bulk_edit.php	/^        $taskdata = $candidatetask->get_custom_data();$/;"	v
+taskid	progress.php	/^$taskid = required_param('taskid', PARAM_INT);$/;"	v
+templatedata	bulk_edit.php	/^            $templatedata = [$/;"	v
+templatedata	bulk_edit.php	/^$templatedata = [$/;"	v
+templatedata	progress.php	/^$templatedata = [$/;"	v
+templatedata	status.php	/^$templatedata = [$/;"	v
+test_bulk_edit_manager_exists	tests/plugin_test.php	/^    public function test_bulk_edit_manager_exists(): void {$/;"	f
+test_navigation_exists	tests/plugin_test.php	/^    public function test_navigation_exists(): void {$/;"	f
+test_plugin_feature_exists	tests/plugin_test.php	/^    public function test_plugin_feature_exists(): void {$/;"	f
+test_question_manager_exists	tests/plugin_test.php	/^    public function test_question_manager_exists(): void {$/;"	f
+test_supported_question_types	tests/plugin_test.php	/^    public function test_supported_question_types(): void {$/;"	f
+test_task_exists	tests/plugin_test.php	/^    public function test_task_exists(): void {$/;"	f
+text	classes/local/question_manager.php	/^            $text = substr($text, 0, $maxlength) . '...';$/;"	v
+text	classes/local/question_manager.php	/^        $text = strip_tags($questiontext);$/;"	v
+time	classes/local/bulk_edit_manager.php	/^        $time = time();$/;"	v
+uniqadhoctaskid	bulk_edit.php	/^        $uniqadhoctaskid = uniqid();$/;"	v
+uniqadhoctaskid	process_bulk_edit.php	/^    $uniqadhoctaskid = uniqid();$/;"	v
+update_job_progress	classes/local/bulk_edit_manager.php	/^    public static function update_job_progress(int $jobid): void {$/;"	f
+validquestions	bulk_edit.php	/^        $validquestions = [];$/;"	v
+validquestions	process_bulk_edit.php	/^    $validquestions = [];$/;"	v

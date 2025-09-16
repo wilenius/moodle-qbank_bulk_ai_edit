@@ -1,0 +1,164 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template qbank_bulk_ai_edit/job_status
+
+    Template for displaying bulk edit job status.
+
+    Context variables required for this template:
+    * job - Job object with status information
+    * progress - Progress percentage
+    * contextid - Context ID
+    * is_completed - Boolean indicating if job is completed
+    * is_successful - Boolean indicating if job was successful
+    * back_url - URL to return to bulk edit form
+    * questionbank_url - URL to question bank
+}}
+
+<div class="bulk-ai-edit-status">
+    
+    <!-- Job Information -->
+    <div class="card mb-3">
+        <div class="card-header">
+            <h5 class="mb-0">Job Information</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <strong>Status:</strong>
+                    {{#job.status}}
+                        {{#str}}job_status_{{job.status}}, qbank_bulk_ai_edit{{/str}}
+                    {{/job.status}}
+                    {{^job.status}}
+                        Unknown
+                    {{/job.status}}
+                </div>
+                <div class="col-md-6">
+                    <strong>Created:</strong> {{#userdate}}{{job.timecreated}}, %Y-%m-%d %H:%M{{/userdate}}
+                </div>
+            </div>
+            <div class="row mt-2">
+                <div class="col-md-12">
+                    <strong>Modification Prompt:</strong><br>
+                    <em>{{job.prompt}}</em>
+                </div>
+            </div>
+            {{#job.prefix}}
+            <div class="row mt-2">
+                <div class="col-md-12">
+                    <strong>Question Prefix:</strong> {{job.prefix}}
+                </div>
+            </div>
+            {{/job.prefix}}
+        </div>
+    </div>
+
+    <!-- Progress -->
+    <div class="card mb-3">
+        <div class="card-header">
+            <h5 class="mb-0">Progress</h5>
+        </div>
+        <div class="card-body">
+            <div class="progress mb-3">
+                <div class="progress-bar {{#is_successful}}bg-success{{/is_successful}}{{^is_successful}}{{#is_completed}}bg-warning{{/is_completed}}{{/is_successful}}" 
+                     role="progressbar" 
+                     style="width: {{progress}}%" 
+                     aria-valuenow="{{progress}}" 
+                     aria-valuemin="0" 
+                     aria-valuemax="100">
+                    {{progress}}%
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="text-center">
+                        <div class="h4">{{job.total_questions}}</div>
+                        <small class="text-muted">Total Questions</small>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="text-center">
+                        <div class="h4">{{job.processed_questions}}</div>
+                        <small class="text-muted">Processed</small>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="text-center">
+                        <div class="h4 text-success">{{job.successful_questions}}</div>
+                        <small class="text-muted">Successful</small>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="text-center">
+                        <div class="h4 text-danger">{{#math}}{{job.processed_questions}} - {{job.successful_questions}}{{/math}}</div>
+                        <small class="text-muted">Failed</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Completion Messages -->
+    {{#is_completed}}
+    <div class="alert {{#is_successful}}alert-success{{/is_successful}}{{^is_successful}}alert-warning{{/is_successful}}" role="alert">
+        {{#is_successful}}
+            <h4 class="alert-heading">{{#str}}success, core{{/str}}</h4>
+            <p>{{#str}}success_questions_modified, qbank_bulk_ai_edit{{/str}}</p>
+            {{#job.successful_questions}}
+                <p>{{job.successful_questions}} questions were successfully modified and added to the question bank.</p>
+            {{/job.successful_questions}}
+        {{/is_successful}}
+        {{^is_successful}}
+            <h4 class="alert-heading">{{#str}}warning, core{{/str}}</h4>
+            <p>The bulk edit job completed but some issues occurred.</p>
+            {{#job.error_message}}
+                <p><strong>Error:</strong> {{job.error_message}}</p>
+            {{/job.error_message}}
+        {{/is_successful}}
+    </div>
+    {{/is_completed}}
+
+    <!-- Processing Message -->
+    {{^is_completed}}
+    <div class="alert alert-info" role="alert">
+        <div class="d-flex align-items-center">
+            <div class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></div>
+            <div>
+                <strong>{{#str}}processing, qbank_bulk_ai_edit{{/str}}</strong><br>
+                <small>This page will automatically refresh to show updated progress.</small>
+            </div>
+        </div>
+    </div>
+    {{/is_completed}}
+
+    <!-- Action Buttons -->
+    <div class="text-center mt-4">
+        {{#is_completed}}
+            <a href="{{questionbank_url}}" class="btn btn-primary">
+                <i class="fa fa-list" aria-hidden="true"></i>
+                View Question Bank
+            </a>
+        {{/is_completed}}
+        
+        <a href="{{back_url}}" class="btn btn-secondary">
+            <i class="fa fa-arrow-left" aria-hidden="true"></i>
+            Back to Bulk Edit
+        </a>
+    </div>
+
+</div>

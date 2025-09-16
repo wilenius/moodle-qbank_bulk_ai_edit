@@ -1,0 +1,127 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template qbank_bulk_ai_edit/bulk_edit_form
+
+    Template for the bulk AI edit form.
+
+    Context variables required for this template:
+    * cmid - The course module ID
+    * questions - Array of question objects
+    * sesskey - Session key for security
+    * default_prefix - Default prefix for modified questions
+    * returnurl - URL to return to question bank
+}}
+
+<div class="bulk-ai-edit-container">
+    <form id="bulk-ai-edit-form" method="post">
+        <input type="hidden" name="cmid" value="{{cmid}}">
+        <input type="hidden" name="sesskey" value="{{sesskey}}">
+
+        <!-- Selected Questions Summary -->
+        <div class="card mb-3">
+            <div class="card-header">
+                <h5 class="mb-0">{{#str}}selected_questions_summary, qbank_bulk_ai_edit{{/str}}</h5>
+                <small class="text-muted">{{question_count}} questions selected</small>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    {{#questions}}
+                    <div class="col-md-6 mb-2">
+                        <div class="d-flex align-items-center">
+                            <span class="badge badge-primary mr-2">{{qtype}}</span>
+                            <div class="flex-grow-1">
+                                <strong>{{name}}</strong>
+                                <div class="text-muted small">{{categoryname}}</div>
+                            </div>
+                        </div>
+                        <!-- Hidden input to preserve selection -->
+                        <input type="hidden" name="questions[]" value="{{id}}">
+                    </div>
+                    {{/questions}}
+                </div>
+            </div>
+        </div>
+
+        <!-- Modification Settings Section -->
+        <div class="card mb-3">
+            <div class="card-header">
+                <h5 class="mb-0">{{#str}}modification_prompt, qbank_bulk_ai_edit{{/str}}</h5>
+            </div>
+            <div class="card-body">
+                <div class="form-group">
+                    <label for="modification-prompt">
+                        {{#str}}modification_prompt, qbank_bulk_ai_edit{{/str}}
+                        <span class="text-danger">*</span>
+                    </label>
+                    <textarea class="form-control" 
+                              id="modification-prompt" 
+                              name="prompt" 
+                              rows="4" 
+                              required
+                              placeholder="e.g., Add detailed feedback to all answer options explaining why each option is correct or incorrect"></textarea>
+                    <small class="form-text text-muted">
+                        {{#str}}modification_prompt_help, qbank_bulk_ai_edit{{/str}}
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <label for="question-prefix">
+                        {{#str}}question_prefix, qbank_bulk_ai_edit{{/str}}
+                    </label>
+                    <input type="text" 
+                           class="form-control" 
+                           id="question-prefix" 
+                           name="prefix" 
+                           value="{{default_prefix}}"
+                           maxlength="100">
+                    <small class="form-text text-muted">
+                        {{#str}}question_prefix_help, qbank_bulk_ai_edit{{/str}}
+                    </small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Supported Question Types Info -->
+        <div class="alert alert-info">
+            <h6>{{#str}}supported_question_types, qbank_bulk_ai_edit{{/str}}</h6>
+            <ul class="mb-0">
+                <li>{{#str}}multichoice_support, qbank_bulk_ai_edit{{/str}}</li>
+            </ul>
+            <small class="text-muted">{{#str}}more_types_coming, qbank_bulk_ai_edit{{/str}}</small>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="form-group text-center">
+            <button type="submit" class="btn btn-primary btn-lg" id="submit-bulk-edit">
+                <i class="fa fa-magic" aria-hidden="true"></i>
+                {{#str}}process_with_ai, qbank_bulk_ai_edit{{/str}}
+            </button>
+            <a href="{{returnurl}}" class="btn btn-secondary ml-2">
+                {{#str}}cancel, qbank_bulk_ai_edit{{/str}}
+            </a>
+        </div>
+        
+        <div class="alert alert-info mt-3">
+            <small>
+                <i class="fa fa-info-circle" aria-hidden="true"></i>
+                {{#str}}ai_processing_note, qbank_bulk_ai_edit{{/str}}
+            </small>
+        </div>
+    </form>
+
+</div>

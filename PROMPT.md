@@ -33,21 +33,62 @@ case "$COMPONENT_NAME" in
 esac
 ```
 
-### STEP 2: Detect task type from context
+### STEP 2: Detect Moodle version and task type from context
 
+#### Moodle Version Detection (CRITICAL)
+```bash
+# Detect Moodle version from core repository
+if [[ -f "../moodle/version.php" ]]; then
+    MOODLE_VERSION=$(grep '$release.*=' ../moodle/version.php | sed "s/.*'\([0-9]\+\)\..*'.*/\1/")
+    if [[ "$MOODLE_VERSION" -ge 5 ]]; then
+        MOODLE_MAJOR="5x"
+    elif [[ "$MOODLE_VERSION" -ge 4 ]]; then
+        MOODLE_MAJOR="4x" 
+    else
+        MOODLE_MAJOR="legacy"
+    fi
+else
+    # Fallback: assume latest stable
+    MOODLE_MAJOR="5x"
+fi
+```
+
+#### Task Type Detection
 - Git branch names containing "feature/" → TASK_TYPE="create"
 - Git branch names containing "fix/" → TASK_TYPE="bugfix"
 - Files matching "*test*" or phpunit commands → TASK_TYPE="test"
 - Existing plugin with enhancement request → TASK_TYPE="enhance"
 - Large codebase with refactor request → TASK_TYPE="refactor"
 
-### STEP 3: Load relevant instructions
+### STEP 3: Load relevant instructions with version awareness
 
 ```
 ALWAYS LOAD: .prompts/core/base-instructions.md
-LOAD IF DETECTED: .prompts/plugins/${PLUGIN_TYPE}.md
+
+# Version-specific plugin instructions (CRITICAL)
+LOAD IF DETECTED: .prompts/plugins/${PLUGIN_TYPE}-moodle${MOODLE_MAJOR}.md (PRIMARY)
+FALLBACK LOAD: .prompts/plugins/${PLUGIN_TYPE}.md (if version-specific not found)
+
 LOAD IF DETECTED: .prompts/tasks/${TASK_TYPE}.md
 LOAD AS NEEDED: .prompts/patterns/*.md (based on code patterns detected)
+LOAD IF MOODLE_MAJOR="5x": .prompts/core/moodle5x-breaking-changes.md
+```
+
+#### Priority Order for Plugin Instructions:
+1. **`.prompts/plugins/qbank-moodle5x-complete.md`** (Most specific - Moodle 5.x qbank)
+2. **`.prompts/plugins/qbank-moodle5x.md`** (Version-specific qbank)  
+3. **`.prompts/plugins/qbank.md`** (Generic qbank - legacy fallback)
+
+#### Example Loading Logic:
+```
+# For qbank plugin on Moodle 5.x:
+PRIMARY: .prompts/plugins/qbank-moodle5x-complete.md  
+SECONDARY: .prompts/plugins/qbank-moodle5x.md
+FALLBACK: .prompts/plugins/qbank.md
+
+# For mod plugin on Moodle 4.x:
+PRIMARY: .prompts/plugins/mod-moodle4x.md
+FALLBACK: .prompts/plugins/mod.md
 ```
 
 ### STEP 4: Apply security overlay

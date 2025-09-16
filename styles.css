@@ -1,0 +1,31 @@
+/**
+ * CSS for qbank_bulk_ai_edit plugin.
+ *
+ * @package    qbank_bulk_ai_edit
+ * @copyright  2025 Your Name <your.email@example.com>
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+/* Progress bar styling - similar to questiongen plugin */
+#page-question-bank-bulk-ai-edit-progress #qbank_bulk_ai_edit_progress .progressbar_container.stored-progress-bar > div > div > div {
+    text-overflow: inherit;
+    white-space: break-spaces;
+}
+
+/* General progress container styling */
+.bulk-ai-edit-progress {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Selected questions summary styling */
+.bulk-ai-edit-container .question-item {
+    padding: 10px;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    margin-bottom: 5px;
+}
+
+.bulk-ai-edit-container .question-info {
+    padding-left: 10px;
+}
